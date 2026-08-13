@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../../contexts/UserContext';
 import PaperAirplane from '../../components/PaperAirplane';
-import CaullyLogo from '@assets/CaullyLogo.png';
+import CaullyLogo from '../../assets/images/CaullyLogo.png';
+import FredLogo from '../../assets/images/FredLogo.png';
 
 const Card = ({ name, title, desc }: { name: string; title: string; desc: string }) => (
   <div className="card">
@@ -37,6 +38,9 @@ const Home = () => {
       <div className="cards-container">
         <Card name="Sweetn'Spicy" title="Software Developer" desc="5+ years of fullstack development experience" />
         <Card name="Frederson" title="CS Kid" desc="Something about CS kids" />
+        <img className="splash__logo splash__logo--caully" src={CaullyLogo} alt="" />
+        <img className="splash__logo splash__logo--fred" src={FredLogo} alt="" />
+
       </div>
 
       <p className="text-terracotta flex justify-center mt-60">

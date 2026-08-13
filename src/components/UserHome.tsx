@@ -33,6 +33,20 @@ const UserHome = ({ data }: { data: UserData }) => {
               <Mail size={20} /> Email
             </a>
           )}
+          {/* Code necessary for the drop shadow without bloating the css */}
+          {/* <svg className="hero-tear" viewBox="0 0 100 10" preserveAspectRatio="none">
+            <defs>
+              <filter id="tear-shadow" x="-20%" y="-20%" width="140%" height="200%">
+                <feDropShadow dx="0" dy="-1.5" stdDeviation="1" floodOpacity="0.35" />
+              </filter>
+            </defs>
+            <polygon
+              points="0,10 5,2 10,8 15,1 20,7 25,0.5 30,9 35,1.5 40,7.5 45,0.8
+              50,8.5 55,2 60,7 65,0.5 70,9.5 75,1 80,8 85,1.5 90,9 95,0.5 100,10 0,10"
+              fill="#BAD9B5"
+              filter="url(#tear-shadow)"
+            />
+          </svg> */}
         </div>
       </section>
 

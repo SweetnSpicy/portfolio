@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import CaullyLogo from '@assets/CaullyLogo.png';
-import FredLogo from '@assets/FredLogo.png';
+import CaullyLogo from '@images/CaullyLogo.png';
+import FredLogo from '@images/FredLogo.png';
 
 export default function About() {
    const containerRef = useRef<HTMLDivElement>(null);

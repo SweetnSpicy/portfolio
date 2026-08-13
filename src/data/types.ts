@@ -3,7 +3,7 @@ export interface TimelineEntry {
   role: string;
   dates: string;
   location?: string;
-  details?: string;
+  details?: string[];
 }
 
 export interface Project {

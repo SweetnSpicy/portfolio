@@ -12,7 +12,13 @@ const Timeline = ({ entries }: { entries: TimelineEntry[] }) => (
           </div>
           <p className="role">{entry.role}</p>
           {entry.location && <p className="location">{entry.location}</p>}
-          {entry.details && <p className="details">{entry.details}</p>}
+          {entry.details && entry.details.length > 0 && (
+            <ul className="details">
+              {entry.details.map((line, i) => (
+                <li key={i}>{line}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </li>
     ))}

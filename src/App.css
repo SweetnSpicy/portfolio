@@ -13,15 +13,32 @@ html {
   scroll-behavior: smooth;
 }
 
-.splash{
-  background-image: url(./assets/splash_home.png);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+.splash {
+  position: relative;
+  background-color: #BAD9B5;
   min-height: 100vh;
   max-height: 900px;
+  overflow: hidden; 
 }
+
+.splash__logo {
+  position: absolute;
+  top: 50%;
+  height: 90vh;
+  width: auto;
+  transform: translateY(-50%);
+}
+
+.splash__logo--caully {
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+
+.splash__logo--fred {
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
 #root {
   max-width: 1900px;
   width: 100%;
@@ -114,4 +131,12 @@ All pop out cards styling
 
 .splash p {
   font-family: justsans;
+}
+
+.details {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.details li {
+  margin-bottom: 0.25rem;
 }

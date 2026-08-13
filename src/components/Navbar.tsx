@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useUser } from '../contexts/UserContext';
 
-import FredLogo from '../assets/FredLogo.png';
-import CaullyLogo from '../assets/CaullyLogo.png';
+import FredLogo from '@images/FredLogo.png';
+import CaullyLogo from '@images/CaullyLogo.png';
 
 import './Navbar.scss';
 
@@ -19,7 +19,7 @@ const Navbar = () => {
       <ul>
         <li>
           <a href="#snapshot" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Top</a>
-          {/*Move to be a flaoting arrow button at bottom of screen maybe?? Or a paper airplane next to nav? */}
+          {/*Move to be a floating arrow button at bottom of screen maybe?? Or a paper airplane next to nav? */}
         </li>
         <li><a href="#education" onClick={(e) => { e.preventDefault(); scrollToSection('education'); }}>Education</a></li>
         <li><a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }}>Experience</a></li>
