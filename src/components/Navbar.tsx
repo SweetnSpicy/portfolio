@@ -24,7 +24,7 @@ const Navbar = () => {
         <li><a href="#education" onClick={(e) => { e.preventDefault(); scrollToSection('education'); }}>Education</a></li>
         <li><a href="#experience" onClick={(e) => { e.preventDefault(); scrollToSection('experience'); }}>Experience</a></li>
         <li><a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }}>Projects</a></li>
-        {userName === 'caully' && <li><a href="#art" onClick={(e) => { e.preventDefault(); scrollToSection('art'); }}>Art Studio</a></li>}
+        {userName === 'caully' && <li><Link to={`/${userName}/art`}>Art Studio</Link></li>}
         <li>
           <Link to="/">Home</Link>
           {/* gonna have to change this eventually lol */}

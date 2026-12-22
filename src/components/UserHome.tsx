@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Github, Linkedin, Mail, GraduationCap, Briefcase, FolderGit2, Palette } from 'lucide-react';
+import { Github, Linkedin, Mail, GraduationCap, Briefcase, FolderGit2 } from 'lucide-react';
 
 import Navbar from '@/components/Navbar';
 import Timeline from '@/components/Timeline';
 import ProjectCard from '@/pages/Projects/ProjectCard';
 import ProjectDetail from '@/pages/Projects/ProjectDetail';
-import Art from '@/pages/Art/Art';
 import type { Project, UserData } from '@/data/types';
 
 import './UserHome.scss';
@@ -87,17 +86,6 @@ const UserHome = ({ data }: { data: UserData }) => {
             </div>
           </div>
         </section>
-
-        {data.showArt && (
-          <section id="art" className="band">
-            <div className="band-inner">
-              <h2 className="section-heading">
-                <Palette /> Art Studio
-              </h2>
-              <Art />
-            </div>
-          </section>
-        )}
       </div>
 
       {active && (

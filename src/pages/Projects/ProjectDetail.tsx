@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { X, ExternalLink } from 'lucide-react';
 
 import type { Project } from '@/data/types';
+import ImageCarousel from '@/components/ImageCarousel';
 
 import './Projects.scss';
 
@@ -68,7 +69,11 @@ const ProjectDetail = ({ project, origin, onClose }: ProjectDetailProps) => {
         <button type="button" className="project-detail-close" aria-label="Close" onClick={() => setClosing(true)}>
           <X size={26} />
         </button>
-        <img src={project.image} alt={project.imageAlt ?? project.title} className="project-detail-image" />
+        {project.images && project.images.length > 0 ? (
+          <ImageCarousel images={project.images} alt={project.imageAlt ?? project.title} />
+        ) : (
+          <img src={project.image} alt={project.imageAlt ?? project.title} className="project-detail-image" />
+        )}
         <h3>{project.title}</h3>
         <ul className="project-stack">
           {project.stack.map((tech) => (

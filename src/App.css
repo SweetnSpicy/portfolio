@@ -21,24 +21,6 @@ html {
   overflow: hidden; 
 }
 
-.splash__logo {
-  position: absolute;
-  top: 50%;
-  height: 90vh;
-  width: auto;
-  transform: translateY(-50%);
-}
-
-.splash__logo--caully {
-  left: 0;
-  transform: translate(-50%, -50%);
-}
-
-.splash__logo--fred {
-  right: 0;
-  transform: translate(50%, -50%);
-}
-
 #root {
   max-width: 1900px;
   width: 100%;
@@ -96,13 +78,6 @@ copyright info
 /****
 All pop out cards styling
 ****/
-
-.cards-container {
-  display: flex;
-  gap: 30px;
-  width: 60%;
-  margin: 0 auto; /* centers it on the page */
-}
 
 .card {
   flex: 1;

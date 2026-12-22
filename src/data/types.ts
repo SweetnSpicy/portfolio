@@ -6,6 +6,12 @@ export interface TimelineEntry {
   details?: string[];
 }
 
+export interface CarouselImage {
+  src: string;
+  /** Short tagline shown under the photo, e.g. "Define Tables — after loading Courses.edg". */
+  caption?: string;
+}
+
 export interface Project {
   title: string;
   stack: string[];
@@ -14,6 +20,8 @@ export interface Project {
   details?: string[];
   image: string;
   imageAlt?: string;
+  /** 3-4 photos for the detail-view carousel; falls back to `image` when absent. */
+  images?: CarouselImage[];
   link?: string;
 }
 

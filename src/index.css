@@ -84,20 +84,20 @@ button:focus-visible {
 
 @font-face {
   font-family: crayola;
-  src: url(assets/ColoredCrayons-7wPR.woff);
+  src: url(assets/fonts/ColoredCrayons-7wPR.woff);
 }
 
 @font-face {
   font-family: oliviar;
-  src: url(assets/OliviarSans-Regular.woff);
+  src: url(assets/fonts/OliviarSans-Regular.woff);
 }
 
 @font-face {
   font-family: justsansbold;
-  src: url(assets/JUSTSansExBold.woff);
+  src: url(assets/fonts/JUSTSansExBold.woff);
 }
 
 @font-face {
   font-family: justsans;
-  src: url(assets/JUSTSansRegular.woff);
+  src: url(assets/fonts/JUSTSansRegular.woff);
 }
