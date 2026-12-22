@@ -14,6 +14,11 @@ export default defineConfig({
       // This allows you to use "@" to refer to the "src" folder
       '@': path.resolve(__dirname, './src'),
       '@assets': path.resolve(__dirname, './src/assets'),
+      '@components': path.resolve(__dirname, 'src/components'),
+      '@contexts': path.resolve(__dirname, 'src/contexts'),
+      '@pages': path.resolve(__dirname, 'src/pages'),
+      '@images': path.resolve(__dirname, 'src/assets/images'),
+      '@portraits': path.resolve(__dirname, 'src/assets/portraits')
     },
   },
 })

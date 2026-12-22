@@ -1,0 +1,177 @@
+@use '../styles/palette' as *;
+
+// Reverse/shadow side of the paper — a dimmed sage tone standing in for the
+// far side of the sheet catching less light once it's folded away from the
+// viewer.
+$sage-shadow: #9EBC9B;
+
+.splash-handoff {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  // Transparent: the real page underneath (already mounted) should be
+  // visible through/around the animation for its whole duration, not just
+  // revealed once this overlay unmounts.
+  background-color: transparent;
+  overflow: hidden;
+  // Establishes the 3D space every folded/rotated descendant renders into —
+  // the "trick the DOM" perspective from joshwcomeau.com/react/folding-the-dom.
+  perspective: 1400px;
+
+  &-logo {
+    max-height: 55vh;
+    width: auto;
+  }
+
+  &.caully .paper-fold {
+    animation: fly-left 4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  &.caully .paper-fold__wing--left {
+    animation: wing-fold-left 4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  &.caully .paper-fold__wing--right {
+    animation: wing-fold-right 4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  &.fred .paper-fold {
+    animation: fly-right 4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  &.fred .paper-fold__wing--left {
+    animation: wing-fold-left 4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  &.fred .paper-fold__wing--right {
+    animation: wing-fold-right 4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+}
+
+// The whole flying unit: one rig (nose-pointed wings + the logo) carried
+// off screen as a rigid group by the fly keyframes below.
+.paper-fold {
+  transform-style: preserve-3d;
+}
+
+// Wings + logo. align-items: stretch makes each wing match the logo's own
+// height automatically.
+.paper-fold__rig {
+  display: flex;
+  align-items: stretch;
+  transform-style: preserve-3d;
+}
+
+// Each wing is a flap hinged to the logo's outer edge, clipped to one lobe
+// of the classic paper-airplane glyph (nose point at the hinge, a wingtip,
+// a pinched waist notch, then a tail corner) — the same silhouette the old
+// PaperAirplane component clipped out of a flat rectangle, just mirrored
+// per side and hinged instead of static. It rotates around that hinge
+// (transform-origin sits ON the crease, per the article) rather than the
+// flap's own center, so it swings shut like a real fold instead of
+// spinning in place.
+.paper-fold__wing {
+  position: relative;
+  width: clamp(3.5rem, 18vw, 8rem);
+  transform-style: preserve-3d;
+
+  &--left {
+    transform-origin: right center;
+    clip-path: polygon(100% 0%, 0% 40%, 50% 50%, 0% 100%, 100% 85%);
+  }
+
+  &--right {
+    transform-origin: left center;
+    clip-path: polygon(0% 0%, 100% 40%, 50% 50%, 100% 100%, 0% 85%);
+  }
+}
+
+.paper-fold__wing-face,
+.paper-fold__wing-back {
+  position: absolute;
+  inset: 0;
+  clip-path: inherit;
+  // Hides each face once it's rotated past 90deg and would otherwise render
+  // mirror-flipped — the core of the folding-DOM trick.
+  backface-visibility: hidden;
+}
+
+.paper-fold__wing-face {
+  background-color: $sage;
+}
+
+.paper-fold__wing-back {
+  background-color: $sage-shadow;
+  // Pre-rotated 180deg so it only faces the viewer once the wing itself has
+  // folded past the halfway point; translateZ keeps it from z-fighting with
+  // the front face while they briefly overlap edge-on.
+  transform: rotateY(180deg) translateZ(0.5px);
+}
+
+@keyframes wing-fold-left {
+  0% {
+    transform: rotateY(0deg);
+  }
+  45%,
+  100% {
+    transform: rotateY(155deg);
+  }
+}
+
+@keyframes wing-fold-right {
+  0% {
+    transform: rotateY(0deg);
+  }
+  45%,
+  100% {
+    transform: rotateY(-155deg);
+  }
+}
+
+@keyframes fly-left {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(0, 0) rotate(-6deg) scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-140vw, -35vh) rotate(-35deg) scale(0.25);
+    opacity: 0;
+  }
+}
+
+@keyframes fly-right {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(0, 0) rotate(6deg) scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(140vw, -35vh) rotate(35deg) scale(0.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-handoff {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    .paper-fold,
+    .paper-fold__wing--left,
+    .paper-fold__wing--right {
+      animation: none !important;
+    }
+  }
+}

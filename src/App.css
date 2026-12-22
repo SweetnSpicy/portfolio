@@ -6,21 +6,21 @@
   --color-terracotta: #C17C67;
   --color-cream: #F7FCF6;
   --color-stone: #232923;
+  --color-paper: #E6EFDC;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-.splash{
-  background-image: url(./assets/splash_home.png);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+.splash {
+  position: relative;
+  background-color: #BAD9B5;
   min-height: 100vh;
   max-height: 900px;
+  overflow: hidden; 
 }
+
 #root {
   max-width: 1900px;
   width: 100%;
@@ -79,13 +79,6 @@ copyright info
 All pop out cards styling
 ****/
 
-.cards-container {
-  display: flex;
-  gap: 30px;
-  width: 60%;
-  margin: 0 auto; /* centers it on the page */
-}
-
 .card {
   flex: 1;
   padding: 20px;
@@ -113,4 +106,12 @@ All pop out cards styling
 
 .splash p {
   font-family: justsans;
+}
+
+.details {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.details li {
+  margin-bottom: 0.25rem;
 }

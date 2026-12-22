@@ -1,0 +1,131 @@
+@use '../../styles/palette' as *;
+
+// The track is twice the width of .splash; at rest it sits at -25% (i.e. -50%
+// of its own 200%-wide box) so the viewport shows the seam between the two
+// panels — half of each logo, same as the old clipped-image look. Panning
+// slides the track so the clicked user's panel is fully centered instead.
+.splash__track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  display: flex;
+  transform: translateX(-25%);
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Each panel is a self-contained scene (logo, card, tagline, button) so
+// panning moves all of it together as one unit, not just the logo. --anchor-x
+// is the panel-local x (as a % of the panel's own width) that the overlay
+// content is centered on: 80% for caully / 20% for fred, chosen so the
+// overlay lands off-center, clear of the logo, in the half that's actually
+// visible at rest (caully's right 50%, fred's left 50%).
+.splash__panel {
+  position: relative;
+  width: 50%;
+  flex: none;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.75s ease;
+
+  &--caully {
+    --anchor-x: 80%;
+  }
+
+  &--fred {
+    --anchor-x: 20%;
+  }
+}
+
+.splash__logo {
+  height: 90vh;
+  width: auto;
+}
+
+// Resets the global `button` UA styles (index.css gives every button a dark
+// background/border/padding) back to a plain, transparent wrapper so the
+// logo itself is the only visible thing — just adds click affordance.
+.splash__logo-button {
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.15);
+    // add some drop shadow to the logo on hover to make it pop a bit more
+    filter: drop-shadow(0 0 0.5rem rgba(0, 0, 0, 0.5));
+  }
+
+  &:focus-visible {
+    outline: 3px solid $terracotta;
+    outline-offset: 4px;
+  }
+}
+
+.splash__panel .card {
+  position: absolute;
+  top: 3.5rem;
+  left: var(--anchor-x);
+  transform: translateX(-50%);
+  width: min(30rem, 42vw);
+  font-size: 1.15rem;
+  flex: none;
+  transition: transform 0.75s ease, opacity 0.75s ease;
+
+  // App.css's global .card:hover lift (transform: translateY(-2px)) would
+  // clobber the translateX(-50%) this card relies on for centering, snapping
+  // it sideways on hover. These cards are static display — only the logo
+  // button and CTA button below should react — so hover is a no-op here.
+  &:hover {
+    transform: translateX(-50%);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+}
+
+// Sits at the horizontal midpoint of the (200%-wide) track, i.e. the seam
+// between the two panels — centered in the viewport at rest. It pans with
+// the track like everything else, so once a panel is chosen it slides half
+// off-screen and is clipped by .splash's overflow: hidden.
+.splash__tagline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(26rem, 36vw);
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.splash__cta {
+  position: absolute;
+  bottom: 3rem;
+  left: var(--anchor-x);
+  transform: translateX(-50%);
+  transition: opacity 0.75s ease;
+}
+
+.splash.panning-caully {
+  .splash__track {
+    transform: translateX(0%);
+  }
+
+  .splash__panel--fred {
+    opacity: 0.35;
+  }
+}
+
+.splash.panning-fred {
+  .splash__track {
+    transform: translateX(-50%);
+  }
+
+  .splash__panel--caully {
+    opacity: 0.35;
+  }
+}

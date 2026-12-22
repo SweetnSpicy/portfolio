@@ -12,7 +12,9 @@
       "@assets/*": ["src/assets/*"],
       "@components/*": ["src/components/*"],
       "@contexts/*": ["src/contexts/*"],
-      "@pages/*": ["src/pages/*"]
+      "@pages/*": ["src/pages/*"],
+      "@images/*": ["src/assets/images/*"],
+      "@portraits/*": ["src/assets/portraits/*"]
     }
   }
 }

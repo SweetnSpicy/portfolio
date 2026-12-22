@@ -1,85 +1,71 @@
-import React, { useState, useEffect } from 'react';
-import './ImageCarousel.scss'
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-// 1. Define the shape of a single image object
-interface ImageItem {
-  url: string;
+import type { CarouselImage } from '@/data/types';
+
+import './ImageCarousel.scss';
+
+interface ImageCarouselProps {
+  images: CarouselImage[];
   alt: string;
 }
 
-// 2. Define the props for the component
-interface ImageCarouselProps {
-  images: ImageItem[];
-}
+const ImageCarousel = ({ images, alt }: ImageCarouselProps) => {
+  const [index, setIndex] = useState(0);
 
-const ImageCarousel: React.FC<ImageCarouselProps> = ({ images }) => {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [isPaused, setIsPaused] = useState(false); // New state for pausing
-    const autoPlayTime = 5000;
+  const goTo = (next: number) => setIndex((next + images.length) % images.length);
+  const current = images[index];
 
-    const goToPrevious = () => {
-        const isFirstSlide = currentIndex === 0;
-        const newIndex = isFirstSlide ? images.length - 1 : currentIndex - 1;
-        setCurrentIndex(newIndex);
-    };
-
-    const goToNext = () => {
-        const isLastSlide = currentIndex === images.length - 1;
-        const newIndex = isLastSlide ? 0 : currentIndex + 1;
-        setCurrentIndex(newIndex);
-    };
-
-    const goToSlide = (slideIndex: React.SetStateAction<number>) => {
-        setCurrentIndex(slideIndex);
-    };
-
-    // --- Auto-play Logic with Pause Check ---
-    useEffect(() => {
-        // Only set the interval if NOT paused
-        if (!isPaused) {
-            const timer = setInterval(() => {
-                goToNext();
-            }, autoPlayTime);
-
-            return () => clearInterval(timer);
-        }
-    }, [currentIndex, isPaused]); // Now depends on isPaused too
-
-    // Add a safety check in case images haven't loaded yet
-    if (!images || images.length === 0) {
-        return <div>No images found.</div>;
-    }
-
+  if (images.length <= 1) {
     return (
-        <div>
-            <div
-                className="gallery-container"
-                onMouseEnter={() => setIsPaused(true)}  // Pause on hover
-                onMouseLeave={() => setIsPaused(false)} // Resume on leave
-            >
-                <div className="carousel">
-                    <button className="nav-btn left-arrow" onClick={goToPrevious}>&#10094;</button>
-
-                    <div
-                        className="slide"
-                        style={{ backgroundImage: `url(${images[currentIndex].url})` }}
-                    ></div>
-
-                    <button className="nav-btn right-arrow" onClick={goToNext}>&#10095;</button>
-                </div>
-
-                <div className="dots-container">
-                    {images.map((_, index) => (
-                        <span
-                            key={index}
-                            className={`dot ${currentIndex === index ? 'active' : ''}`}
-                            onClick={() => goToSlide(index)}
-                        ></span>
-                    ))}
-                </div>
-            </div>
-        </div>
+      <figure className="image-carousel-single">
+        <img src={current.src} alt={alt} className="project-detail-image" />
+        {current.caption && <figcaption className="carousel-caption">{current.caption}</figcaption>}
+      </figure>
     );
+  }
+
+  return (
+    <div className="image-carousel">
+      <figure>
+        <div className="carousel-frame">
+          <img
+            src={current.src}
+            alt={`${alt} photo ${index + 1} of ${images.length}`}
+            className="project-detail-image"
+          />
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-left"
+            aria-label="Previous photo"
+            onClick={() => goTo(index - 1)}
+          >
+            <ChevronLeft size={22} />
+          </button>
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow-right"
+            aria-label="Next photo"
+            onClick={() => goTo(index + 1)}
+          >
+            <ChevronRight size={22} />
+          </button>
+        </div>
+        {current.caption && <figcaption className="carousel-caption">{current.caption}</figcaption>}
+      </figure>
+      <div className="carousel-dots">
+        {images.map((image, i) => (
+          <button
+            key={image.src}
+            type="button"
+            className={`carousel-dot${i === index ? ' active' : ''}`}
+            aria-label={`Go to photo ${i + 1}`}
+            onClick={() => goTo(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
 };
 
 export default ImageCarousel;

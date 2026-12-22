@@ -1,70 +1,163 @@
-.gallery-container {
-  max-width: 800px;
-  margin: 2rem auto;
-  position: relative;
+@use '../../styles/palette' as *;
+
+.art-page {
+  background-color: $cream;
+  color: $forest;
+  font-family: justsans, system-ui, sans-serif;
 }
 
-.carousel {
-  position: relative;
-  height: 400px;
-  width: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.slide {
-  width: 100%;
-  height: 100%;
-  background-position: center;
-  background-size: cover;
-  transition: background-image 0.3s ease-in-out;
-}
-
-/* Navigation Buttons */
-.nav-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.3);
-  color: white;
-  border: none;
-  padding: 15px;
-  cursor: pointer;
-  z-index: 2;
-  font-size: 20px;
-  border-radius: 50%;
+/*****************
+  PAGE-LOCAL NAV
+******************/
+.art-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background-color: rgba(247, 252, 246, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(45, 74, 51, 0.12);
+
+  &-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: $forest;
+    text-decoration: none;
+    font-size: 0.95rem;
+    white-space: nowrap;
+
+    &:hover {
+      color: $terracotta;
+    }
+  }
+
+  &-title {
+    font-family: crayola, justsansbold, system-ui, sans-serif;
+    font-size: 1.3rem;
+    color: $forest;
+  }
+
+  &-links {
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+      color: $forest;
+      text-decoration: none;
+      font-size: 0.95rem;
+
+      &:hover {
+        color: $terracotta;
+      }
+    }
+
+    @media (max-width: 640px) {
+      display: none;
+    }
+  }
 }
 
-.nav-btn:hover {
-  background: rgba(0, 0, 0, 0.6);
-}
-
-.left-arrow { left: 20px; }
-.right-arrow { right: 20px; }
-
-/* Indicators */
-.dots-container {
+/*****************
+  HERO
+******************/
+.art-hero {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  margin-top: 15px;
+  text-align: center;
+  gap: 1.25rem;
+  padding: clamp(6rem, 18vw, 11rem) 1.5rem;
+  background-color: $stone;
+  background-image: url(../../assets/images/chalkboard-background.jpg);
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+
+  h1 {
+    margin: 0;
+    font-family: crayola, justsansbold, system-ui, sans-serif;
+    font-size: clamp(3.5rem, 11vw, 7.5rem);
+    line-height: 1;
+    color: $cream;
+  }
+
+  p {
+    margin: 0;
+    font-family: crayola, justsans, system-ui, sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: $terracotta;
+  }
 }
 
-.dot {
-  height: 12px;
-  width: 12px;
-  margin: 0 5px;
-  background-color: #bbb;
-  border-radius: 50%;
-  display: inline-block;
-  cursor: pointer;
-  transition: background-color 0.3s;
+/*****************
+  BIO
+******************/
+.art-bio {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 6rem) 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
 }
 
-.dot.active {
-  background-color: #333;
+/*****************
+  SHOWCASES
+******************/
+.art-showcase {
+  padding: 2rem 1.5rem clamp(4rem, 8vw, 6rem);
+
+  &-heading {
+    text-align: center;
+    font-family: crayola, justsansbold, system-ui, sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0 0 3rem;
+  }
+}
+
+.art-frame {
+  width: min(90vw, 70rem);
+  margin: 0 auto 3rem;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(35, 41, 35, 0.25);
+
+  img {
+    display: block;
+    width: 100%;
+    height: clamp(20rem, 70vh, 42rem);
+    object-fit: cover;
+  }
+}
+
+.art-reveal {
+  opacity: 0;
+  transform: translateY(48px) scale(0.98);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

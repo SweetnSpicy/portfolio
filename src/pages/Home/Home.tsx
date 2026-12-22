@@ -1,54 +1,64 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../../contexts/UserContext';
-import PaperAirplane from '../../components/PaperAirplane';
-import CaullyLogo from '@assets/CaullyLogo.png';
-import FredLogo from '@assets/FredLogo.png';
+import SplashCard from '../../components/SplashCard';
+import { splashCards } from '../../data/splashCards';
+import CaullyLogo from '../../assets/images/CaullyLogo.png';
+import FredLogo from '../../assets/images/FredLogo.png';
+
+import './Home.scss';
+
+const PAN_MS = 750;
+
+const Button = ({ label, onClick, className }: { label: string; onClick: () => void; className?: string }) => (
+  <button onClick={onClick} className={`bg-terracotta text-cream px-6 py-3 rounded${className ? ` ${className}` : ''}`}>
+    {label}
+  </button>
+);
+
+const TAGLINE =
+  'We just two guys working on this site so we can make big money pls and thank you hire us google and give us like 200k pls and ty';
 
 const Home = () => {
   const { setUserName } = useUser();
-  const [triggerFlight, setTriggerFlight] = useState(false);
-  const [flightDirection, setFlightDirection] = useState('left');
+  const [panningTo, setPanningTo] = useState<'caully' | 'fred' | null>(null);
   const navigate = useNavigate();
 
-  const handleClick = (user, page) => {
+  const handleClick = (user: 'caully' | 'fred', page: string) => {
     setUserName(user);
-    setFlightDirection(user === 'caully' ? 'left' : 'right');
-    setTriggerFlight(true);
+    setPanningTo(user);
 
-    setTimeout(() => navigate(page), 2000);
+    setTimeout(() => navigate(page, { state: { fromSplash: true } }), PAN_MS);
   };
 
-  const Card = ({ name, title, desc }) => (
-    <div className="card">
-      <h1 className="text-forest">{name}</h1>
-      <h2 className="text-forest">{title}</h2>
-      <p className="text-forest">{desc}</p>
-    </div>
-  );
-
-  const Button = ({ user, page, label }) => (
-    <button onClick={() => handleClick(user, page)} className="bg-terracotta text-cream px-6 py-3 rounded">
-      {label}
-    </button>
-  );
-
   return (
-    <div className="splash">
-      <div className="cards-container">
-        <Card name="Sweetn'Spicy" title="Software Developer" desc="5+ years of fullstack development experience" />
-        <Card name="Frederson" title="CS Kid" desc="Something about CS kids" />
-      </div>
-
-      <p className="text-terracotta flex justify-center mt-60">
-        We just two guys working on this site so we can make big money pls and thank you hire us google and give us like 200k pls and ty
-      </p>
-
-      {/* <PaperAirplane imageSrc={CaullyLogo} trigger={triggerFlight} direction={flightDirection} /> */}
-
-      <div className="fixed bottom-0 left-0 right-0 flex justify-between p-8">
-        <Button user="caully" page="/caully" label="Caully (add animation)" />
-        <Button user="fred" page="/fred" label="Fred (add animation)" />
+    <div className={`splash${panningTo ? ` panning-${panningTo}` : ''}`}>
+      <div className="splash__track">
+        <div className="splash__panel splash__panel--caully">
+          <button
+            type="button"
+            className="splash__logo-button"
+            onClick={() => handleClick('caully', '/caully')}
+            aria-label="Caully"
+          >
+            <img className="splash__logo" src={CaullyLogo} alt="" />
+          </button>
+          <SplashCard {...splashCards.caully} className="card--caully" />
+          <Button className="splash__cta" onClick={() => handleClick('caully', '/caully')} label="Caully" />
+        </div>
+        <div className="splash__panel splash__panel--fred">
+          <button
+            type="button"
+            className="splash__logo-button"
+            onClick={() => handleClick('fred', '/fred')}
+            aria-label="Fred"
+          >
+            <img className="splash__logo" src={FredLogo} alt="" />
+          </button>
+          <SplashCard {...splashCards.fred} className="card--fred" />
+          <Button className="splash__cta" onClick={() => handleClick('fred', '/fred')} label="Fred" />
+        </div>
+        <p className="splash__tagline text-terracotta">{TAGLINE}</p>
       </div>
     </div>
   );

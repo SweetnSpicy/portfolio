@@ -1,0 +1,86 @@
+@use '../styles/palette' as *;
+
+.image-carousel,
+.image-carousel-single {
+  width: 100%;
+
+  figure {
+    margin: 0;
+  }
+
+  .project-detail-image {
+    display: block;
+  }
+}
+
+.carousel-frame {
+  position: relative;
+}
+
+.carousel-caption {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(45, 74, 51, 0.75);
+  text-align: center;
+}
+
+.carousel-arrow {
+  appearance: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background-color: rgba(247, 252, 246, 0.75);
+  color: $forest;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $cream;
+  }
+}
+
+.carousel-arrow-left {
+  left: 0.6rem;
+}
+
+.carousel-arrow-right {
+  right: 0.6rem;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.carousel-dot {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: rgba(45, 74, 51, 0.25);
+  transition: background-color 0.2s ease;
+
+  &.active {
+    background-color: $forest;
+  }
+
+  &:hover {
+    background-color: rgba(45, 74, 51, 0.5);
+  }
+}
